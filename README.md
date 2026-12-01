@@ -2,7 +2,10 @@
 
 **Tech Stack:** SQL (`NTILE(5)`, `LAG()`, Monthly Cohort Indexing) • Python (Pandas, NumPy, Matplotlib, Seaborn) • Excel (Color-Scale Cohort Matrix) • Interactive Chart.js Dashboard
 
-A customer lifecycle analytics project examining **8,000 fashion e-commerce customers** across **12 monthly acquisition cohorts** to quantify retention decay, repeat purchase latency, Customer Lifetime Value (CLV), and Pareto revenue concentration using **RFM segmentation**.
+A customer retention study of **8,000 fashion shoppers over 12 months** designed to answer three key growth questions:
+1. **How many new shoppers come back to buy again in Month 1, Month 2, and beyond?**
+2. **Who are our best customers (Champions), and which high-value shoppers are about to leave (At-Risk)?**
+3. **Which product category brings in shoppers with the highest lifetime value?**
 
 ---
 
