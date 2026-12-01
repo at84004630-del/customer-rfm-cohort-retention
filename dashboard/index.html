@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<title>Customer RFM & Cohort Retention Dashboard</title>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+<style>
+  body { font-family: 'Segoe UI', Roboto, sans-serif; margin: 0; background: #f8fafc; color: #0f172a; }
+  .header { background: #0f172a; color: #fff; padding: 18px 28px; }
+  .container { max-width: 1160px; margin: 24px auto; padding: 0 20px; display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+  .card { background: #fff; border: 1px solid #e2e8f0; border-radius: 10px; padding: 18px; }
+  h3 { margin: 0 0 12px 0; font-size: 1rem; }
+</style>
+</head>
+<body>
+<div class="header">
+  <h2 style="margin:0;">Customer RFM Segmentation & Cohort Retention Dashboard</h2>
+  <small style="color:#94a3b8;">8,000 Customers | SQL NTILE(5) + LAG() + Python + Excel</small>
+</div>
+<div class="container">
+  <div class="card"><h3>RFM Segment: Customer Share vs. Revenue Share (%)</h3><canvas id="rfmChart"></canvas></div>
+  <div class="card"><h3>Avg CLV (INR) by Acquisition Category</h3><canvas id="clvChart"></canvas></div>
+</div>
+<script>
+const D = {"rfm": [{"rfm_segment": "Champions", "customer_count": 1487, "customer_share_pct": 18.59, "avg_recency_days": 29.7, "avg_orders": 4.98, "avg_clv_inr": 10472.38, "total_revenue_inr": 15572422.13, "revenue_share_pct": 37.24}, {"rfm_segment": "Loyal Customers", "customer_count": 1928, "customer_share_pct": 24.1, "avg_recency_days": 67.1, "avg_orders": 3.14, "avg_clv_inr": 5976.37, "total_revenue_inr": 11522439.99, "revenue_share_pct": 27.56}, {"rfm_segment": "At-Risk High Value", "customer_count": 1385, "customer_share_pct": 17.31, "avg_recency_days": 205.1, "avg_orders": 3.41, "avg_clv_inr": 6706.31, "total_revenue_inr": 9288240.27, "revenue_share_pct": 22.21}, {"rfm_segment": "Hibernating / One-Time", "customer_count": 2381, "customer_share_pct": 29.76, "avg_recency_days": 213.2, "avg_orders": 1.0, "avg_clv_inr": 1693.2, "total_revenue_inr": 4031506.38, "revenue_share_pct": 9.64}, {"rfm_segment": "Recent / Potential Loyalists", "customer_count": 819, "customer_share_pct": 10.24, "avg_recency_days": 35.0, "avg_orders": 1.0, "avg_clv_inr": 1705.68, "total_revenue_inr": 1396951.96, "revenue_share_pct": 3.34}], "cat_clv": [{"acquisition_category": "Beauty & Accessories", "acquired_customers": 1037, "repeat_customers": 557, "repeat_rate_pct": 53.71, "avg_orders_per_customer": 2.6, "avg_clv_inr": 3184.21}, {"acquisition_category": "Men Casual", "acquired_customers": 1913, "repeat_customers": 1043, "repeat_rate_pct": 54.52, "avg_orders_per_customer": 2.62, "avg_clv_inr": 4569.82}, {"acquisition_category": "Women Western", "acquired_customers": 2125, "repeat_customers": 1187, "repeat_rate_pct": 55.86, "avg_orders_per_customer": 2.71, "avg_clv_inr": 5243.55}, {"acquisition_category": "Ethnic Wear", "acquired_customers": 1519, "repeat_customers": 826, "repeat_rate_pct": 54.38, "avg_orders_per_customer": 2.7, "avg_clv_inr": 6187.61}, {"acquisition_category": "Footwear", "acquired_customers": 1406, "repeat_customers": 780, "repeat_rate_pct": 55.48, "avg_orders_per_customer": 2.72, "avg_clv_inr": 6561.85}], "latency": [{"order_seq": 2, "repeat_order_count": 4393, "avg_days_since_prev_order": 49.4}, {"order_seq": 3, "repeat_order_count": 3583, "avg_days_since_prev_order": 44.4}, {"order_seq": 4, "repeat_order_count": 1955, "avg_days_since_prev_order": 35.2}, {"order_seq": 5, "repeat_order_count": 1595, "avg_days_since_prev_order": 33.3}, {"order_seq": 6, "repeat_order_count": 599, "avg_days_since_prev_order": 29.1}]};
+new Chart(document.getElementById("rfmChart"), {
+  type: "bar",
+  data: {
+    labels: D.rfm.map(r => r.rfm_segment),
+    datasets: [
+      { label: "Customer Share %", data: D.rfm.map(r => r.customer_share_pct), backgroundColor: "#64748b" },
+      { label: "Revenue Share %", data: D.rfm.map(r => r.revenue_share_pct), backgroundColor: "#0d9488" }
+    ]
+  }
+});
+new Chart(document.getElementById("clvChart"), {
+  type: "bar",
+  data: {
+    labels: D.cat_clv.map(r => r.acquisition_category),
+    datasets: [{ label: "Avg CLV (INR)", data: D.cat_clv.map(r => r.avg_clv_inr), backgroundColor: "#2563eb" }]
+  },
+  options: { indexAxis: "y" }
+});
+</script>
+</body>
+</html>
